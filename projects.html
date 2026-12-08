@@ -41,7 +41,7 @@
     <p>Because the tunnel is outbound-only, there's nothing listening on the WAN side at all — no forwarded ports, no exposed IP, and it works fine even behind carrier-grade NAT. DNS for each hostname points to the tunnel through a CNAME, and Cloudflare's proxy handles all the inbound routing before handing traffic down through the tunnel to the right internal service.</p>
     <p>The result is a small home lab that can host multiple public-facing services — this site included — from a single machine, without the usual security tradeoffs of exposing a home connection directly.</p>
     <div class="links">
-      <a href="#">Source →</a>
+      <a href="https://github.com/Razerin/Portfolio-hosted-site">Source →</a>
     </div>
   </div>
 </article>
@@ -49,26 +49,38 @@
 <article id="project-two" class="project-detail">
   <div class="wrap">
     <div class="project-top">
-      <h2>Project Two</h2>
-      <span class="stack">stack · here</span>
+      <h2>Ubiquiti Deployment</h2>
+      <span class="stack">stack · unifi</span>
     </div>
-    <p>Longer description of what this project does, the problem it solves, and why you built it this way. Replace this with the real writeup — a few paragraphs covering the approach, any interesting tradeoffs, and what you'd do differently next time.</p>
-    <div class="links">
-      <a href="#">Source →</a>
+    <p>Our old network ran on second-hand, off-the-shelf consumer gear — the kind of setup that works until you need to actually see what's happening on it. I replaced it with a medium-scale UniFi deployment: a UniFi Dream Router as the core, a 24-port PoE switch feeding access points and cameras without separate power runs, and a pair of U6-LR and U6+ access points for full coverage across the property.</p>
+    <p>A UniFi Doorbell Lite went in at the front entry for visibility on who's coming and going, powered off the same PoE backbone. Moving to a single managed platform means one place to see client activity, AP performance, and switch port health, instead of guessing based on which light is blinking.</p>
+    <p>Next up is strengthening the security layer further — a few turret cameras for wider coverage and IoT sensors around the property, both landing on their own segmented VLAN rather than sharing a broadcast domain with trusted devices.</p>
+  </div>
+</article>
+
+<article id="bulletproof-backup" class="project-detail">
+  <div class="wrap">
+    <div class="project-top">
+      <h2>Bulletproof Backup</h2>
+      <span class="stack">HPE · LTO4</span>
     </div>
+    <p>A tech college instructor once handed me an HP 1/8 G2 autoloader and three days to get it working — no manual, no admin credentials. Before powering it on I pulled the drive and found an HP Ultrium 4 tape jammed inside, already loaded. Once it powered up, every movement command was locked behind an admin code nobody had.</p>
+    <p>Day two was research: HPE documentation, forums, and eventually a Reddit thread that explained the actual trick — the autoloader accepts a secret service code that isn't fixed. It's derived from whatever time the unit thinks it is, run through a formula that outputs an 8-digit unlock code. Once I had the math right, the lockout opened up. Day three was reporting back to my instructor — impressed enough with "obsolete" hardware getting cracked open that he let me keep it.</p>
+    <p>Getting it into an actual backup strategy was its own project. It's a SAS device, and needed a card that could see both halves of the autoloader — the robot that moves tapes and the drive that reads them — as separate devices. That ruled out a RAID card, which talks specifically to HDDs and reports back a single logical drive; I needed an HBA instead, which passes hardware straight through and presents each piece to the host as its own addressable device.</p>
+    <p>For software, Veeam Community Edition ended up being the most reliable option for tape media out of everything I tried. The library now runs 12 LTO4 cartridges plus two universal cleaning tapes.</p>
   </div>
 </article>
 
 <article id="project-three" class="project-detail">
   <div class="wrap">
     <div class="project-top">
-      <h2>Project Three</h2>
-      <span class="stack">stack · here</span>
+      <h2>Server Upgrade Project</h2>
+      <span class="stack">HPE · Upgrade</span>
     </div>
-    <p>Longer description of what this project does, the problem it solves, and why you built it this way. Replace this with the real writeup — a few paragraphs covering the approach, any interesting tradeoffs, and what you'd do differently next time.</p>
-    <div class="links">
-      <a href="#">Source →</a>
-    </div>
+    <p>This one started years ago as a workaround. I picked up eight 10K SAS drives off eBay for an HPE ProLiant DL380 Gen9, but had no clean way to power a boot drive — so I ran a modular PSU cable straight onto an exposed SATA power connector on the motherboard, backfeeding a 2.5" SSD and HDD for boot and backup duty. It worked, but it was never meant to.</p>
+    <p>A couple months ago I finally rebuilt it properly. Boot moved to an M.2 SSD on a PCIe adapter, running a clean Windows Server 2025 install. Storage got a full refresh too — eight 7.2K 900GB HDDs sourced from eBay, spread across a second drive bay, with a proprietary HPE PCIe card added so the onboard SAS controller could actually talk to more than 16 drives.</p>
+    <p>The hard part wasn't the parts list, it was the cabling — hunting Amazon for third-party SAS 8087 cables long enough to reach the second bay while still fitting through the server's tightly packed routing channels. Once that was sorted, reinstalling drivers and getting everything running again on Server 2025 was smooth sailing.</p>
+    <p> Its safe to say, I'm done messing with my servers internals for a long while</p>
   </div>
 </article>
 
